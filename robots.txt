@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /README.md
+Disallow: /CLAUDE.md
+Disallow: /LICENSE
+Allow: /
+
+Sitemap: https://calcio.dev/sitemap.xml

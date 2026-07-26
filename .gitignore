@@ -1,0 +1,6 @@
+# Internal working files — not part of the published site/repo
+.claude/
+CLAUDE.md
+
+# macOS
+.DS_Store
