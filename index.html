@@ -74,6 +74,14 @@ gtag('config', 'G-SGL1SXLK6H', {
 </head>
 <body>
 
+<div class="lang-banner" id="lang-banner" hidden>
+  <div class="wrap">
+    <p id="lang-banner-msg"></p>
+    <a id="lang-banner-link" href="en/" hreflang="en" lang="en"></a>
+    <button type="button" id="lang-banner-close" aria-label="No, resto in italiano">✕</button>
+  </div>
+</div>
+
 <header class="topbar">
   <div class="wrap">
     <a class="brand" href="./">
@@ -299,9 +307,10 @@ gtag('config', 'G-SGL1SXLK6H', {
 </footer>
 
 <script>
-/* Chi non usa l'italiano viene portato alla propria lingua. Una scelta esplicita
-   (clic su un link lingua, ovunque nel sito) vince sempre sulla lingua del browser.
-   Senza JavaScript la pagina resta in italiano e il sito funziona comunque. */
+/* Chi non usa l'italiano vede un invito alla propria lingua — nessun redirect
+   automatico: i motori di ricerca e chi vuole l'italiano restano qui. Una scelta
+   esplicita (clic su un link lingua, o sulla ✕ per restare in italiano) viene
+   ricordata. Senza JavaScript il banner semplicemente non compare. */
 (function () {
   try {
     document.querySelectorAll("a[hreflang]").forEach(function (a) {
@@ -309,12 +318,26 @@ gtag('config', 'G-SGL1SXLK6H', {
         try { localStorage.setItem("pcc7-lang", a.getAttribute("hreflang")); } catch (e) {}
       });
     });
-    if (document.referrer && document.referrer.indexOf(location.origin) === 0) return;
     var pref = localStorage.getItem("pcc7-lang") ||
       (navigator.language || "it").slice(0, 2).toLowerCase();
     if (pref === "it") return;
-    location.replace(pref === "es" ? "es/" : "en/");
-  } catch (e) { /* senza redirect va bene lo stesso */ }
+    var es = pref === "es";
+    var msg = document.getElementById("lang-banner-msg");
+    var link = document.getElementById("lang-banner-link");
+    msg.textContent = es
+      ? "Esta página también está disponible en español."
+      : "This page is also available in English.";
+    msg.setAttribute("lang", es ? "es" : "en");
+    link.href = es ? "es/" : "en/";
+    link.setAttribute("hreflang", es ? "es" : "en");
+    link.setAttribute("lang", es ? "es" : "en");
+    link.textContent = es ? "Ir a la versión en español →" : "Go to the English version →";
+    document.getElementById("lang-banner-close").addEventListener("click", function () {
+      document.getElementById("lang-banner").hidden = true;
+      try { localStorage.setItem("pcc7-lang", "it"); } catch (e) {}
+    });
+    document.getElementById("lang-banner").hidden = false;
+  } catch (e) { /* senza banner va bene lo stesso */ }
 })();
 </script>
 

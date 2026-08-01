@@ -96,6 +96,53 @@ code {
 }
 
 /* --------------------------------------------------------------------------
+   Language suggestion banner (root page only, revealed by JS)
+   -------------------------------------------------------------------------- */
+
+.lang-banner {
+  background: var(--ink);
+  border-bottom: 4px solid var(--led-green);
+}
+
+.lang-banner .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 1.2rem;
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
+}
+
+.lang-banner p {
+  margin: 0;
+  color: var(--led-green);
+  font-size: 0.85rem;
+}
+
+.lang-banner a {
+  color: var(--amber);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.lang-banner button {
+  background: none;
+  border: 2px solid var(--amber);
+  color: var(--amber);
+  font: inherit;
+  font-size: 0.8rem;
+  line-height: 1;
+  padding: 0.2rem 0.45rem;
+  cursor: pointer;
+}
+
+.lang-banner button:hover {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
    Top scoreboard bar: title + language switcher
    -------------------------------------------------------------------------- */
 
